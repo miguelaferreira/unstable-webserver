@@ -1,0 +1,42 @@
+{
+  "name": "Unstable webserver",
+  "market": "J2mYPCyZkFzhg2oi1EqA8UAYZHhYVmktV4ExB5itFJYW",
+  "replicas": 1,
+  "timeout": 3600,
+  "strategy": "INFINITE",
+  "job_definition": {
+    "version": "0.1",
+    "meta": {
+      "trigger": "api"
+    },
+    "type": "container",
+    "ops": [
+      {
+        "id": "unstable-webserver",
+        "type": "container/run",
+        "args": {
+          "image": "miguelaferreira/unstable-web-server:latest",
+          "env": {
+            "WORK_TIME": "2m",
+            "EXTRA_TIME": "1m"
+          },
+          "expose": [
+            {
+              "port": 8000,
+              "type": "web",
+              "health_checks": [
+                {
+                  "type": "http",
+                  "path": "/",
+                  "method": "GET",
+                  "expected_status": 200,
+                  "continuous": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
